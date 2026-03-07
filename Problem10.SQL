@@ -1,0 +1,6 @@
+WITH RECURSIVE seq(n) AS (
+    SELECT 1 
+  UNION ALL
+    SELECT n + 1 FROM seq WHERE n < 99
+)
+SELECT * FROM seq
