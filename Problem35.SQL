@@ -1,0 +1,20 @@
+DROP TABLE IF EXISTS Items;
+CREATE TABLE Items
+(i INTEGER NOT NULL PRIMARY KEY);
+
+INSERT INTO Items VALUES (1);
+INSERT INTO Items VALUES (2);
+INSERT INTO Items VALUES (3);
+INSERT INTO Items VALUES (4);
+INSERT INTO Items VALUES (5);
+
+-- 自分の回答
+SELECT I1.i, I2.i, I3.i
+FROM Items I1, Items I2, Items I3
+WHERE I1.i <> I2.i AND I2.i <> I3.i AND I3.i <> I1.i;
+
+-- 模範解答
+SELECT I1.i, I2.i, I3.i
+FROM Items I1
+JOIN Items I2 ON I2.i NOT IN (I1.i)
+JOIN Items I3 ON I3.i NOT IN (I1.i, I2.i)
